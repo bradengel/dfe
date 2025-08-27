@@ -2,11 +2,13 @@
 [CmdletBinding(DefaultParametersetName='None')]
 param (
     [Parameter(ParameterSetName='test',Mandatory=$false)][switch]$test,
-    [Parameter(ParameterSetName='test',Mandatory=$true)][string]$dfe_exe = "D:\NextGen\DynamicFormsExchange\NextGen.DynamicForms.Exchange.exe",
-    [Parameter(ParameterSetName='test',Mandatory=$true)][string]$config
+    [Parameter(ParameterSetName='test',Mandatory=$true)][string]$exe,
+    [Parameter(ParameterSetName='test',Mandatory=$true)][string]$config,
+    [Parameter(Mandatory=$false)][string]$dfe_exe = "D:\NextGen\Dynamic Forms Exchange\NextGen.DynamicForms.Exchange.exe"
 )
 
-$ParamSetName = $PSCmdlet.ParameterSetName
+# this isn't used
+# $ParamSetName = $PSCmdlet.ParameterSetName
 
 # start global logging
 $log_file = $PSScriptRoot + '\dfe.log'
@@ -23,19 +25,17 @@ if ($test) {
     $configuration_files = Get-ChildItem -Path $conf_dir -Filter "*.conf"
 }
 
-# set path of DFE exeuctable.  If $test switch is not set, the exe file will be the default.  This is technically redundant, but I'm keeping it here so I'm not relying on the parameter section for this value.
+# set path of DFE exeuctable.  If $test switch is not set, the exe file will be the default.
 if ($test) {
-    $dfe_exe = $dfe_exe
-} else {
-    $dfe_exe = "D:\NextGen\DynamicFormsExchange\NextGen.DynamicForms.Exchange.exe"
+    $dfe_exe = $exe
 }
 
 # define standard arguments for DFE command
 # if test is true, add /bypassdataupdate /bypassimageupdate so that nothing is changed in dynamic forms
 if ($Test) {
-    $standard_args = '/sl ' + $temp_dir + ' /imageprefix "dfe_" /color /bypassdataupdate /bypassimageupdate /uniqueattachmentfilenames /donotresizeimageattachments /donotresizepdfattachments /datafilename "dfe_{date:yyyyMMdd_HHmm}.csv" /silent'
+    $standard_args = '/sl ' + '"' + $temp_dir + '"' + ' /imageprefix "dfe_" /color /bypassdataupdate /bypassimageupdate /uniqueattachmentfilenames /donotresizeimageattachments /donotresizepdfattachments /datafilename "dfe_{date:yyyyMMdd_HHmm}.csv" /silent'
 } else {
-    $standard_args = '/sl ' + $temp_dir + ' /imageprefix "dfe_" /color /uniqueattachmentfilenames /donotresizeimageattachments /donotresizepdfattachments /datafilename "dfe_{date:yyyyMMdd_HHmm}.csv" /silent'
+    $standard_args = '/sl ' + '"' + $temp_dir + '"' + ' /imageprefix "dfe_" /color /uniqueattachmentfilenames /donotresizeimageattachments /donotresizepdfattachments /datafilename "dfe_{date:yyyyMMdd_HHmm}.csv" /silent'
 }
 
 # for each configuration file, import the configuration, create the dfe command, and execute it.
@@ -47,7 +47,7 @@ foreach ($conf in $configuration_files) {
         $name = "dfe_" + $(get-date -Format "yyyyMMdd_HHmm") + ".log"
         New-Item -Path $temp_dir -Name "dfe_log" -ItemType Directory
 
-        # Start-Transcript -Path "$PSScriptRoot\temp\dfe_log\$name" -IncludeInvocationHeader
+        Start-Transcript -Path "$PSScriptRoot\temp\dfe_log\$name" -IncludeInvocationHeader
 
         Import-ConfigFile -ConfigFilePath $conf.FullName -Format Json -Verbose
 
@@ -133,8 +133,8 @@ foreach ($conf in $configuration_files) {
         # move csv files in the temp folder to the destination csv folder
         Get-ChildItem -Path $temp_dir -Filter "*.csv" | Move-Item -Destination "$destination\dfe_csv" -ErrorAction SilentlyContinue
 
-        # move dfe contents to dl folder
-        Get-ChildItem -Path $temp_dir -Recurse -Exclude $name | Move-Item -Destination $destination
+        # move dfe contents to dl folder, excluding log directory
+        Get-ChildItem -Path $temp_dir -Recurse | Where-Object { $_.FullName -notmatch '\\dfe_log($|\\)' } | Move-Item -Destination $destination
 
     }
 
