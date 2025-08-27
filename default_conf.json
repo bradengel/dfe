@@ -1,0 +1,61 @@
+{
+    "_meta": {
+        "version": "1.0",
+        "strict": false,
+        "prefix": "_"
+    },
+    "xslt": {
+        "_meta": {
+            "comment": "filename of the xslt file.  Must be in the DFE/conf directory"
+          },
+        "value": "filename.xslt"
+    },
+    "guid": {
+        "value": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+    },
+    "destination": {
+        "value": "\\\\NETWORK_PATH"
+    },
+    "append_attachments": {
+        "_meta": {
+            "comment": "Accepted Values: <blank> (False), 'False', 'True'. Either append attachments to form submission PDF or download separate attachments. Default separate attachments."
+        },
+        "value": "False"
+    },
+    "image_filename": {
+        "_meta": {
+            "comment": "if you wish to have the pdf of the form submission named according to form field contents"
+        },
+        "value": "{TextBox1}_{zNGSubmitDate}"
+    },
+    "human_readable_date": {
+        "_meta": {
+            "comment": "Accepted Values: <blank> (False), 'False', 'True'. choose between epoch and YYYYMMDDHHss timestamp styles.  Default is epoch time (False)."
+        },
+        "value": "False"
+    },
+    "org": {
+        "_meta": {
+            "comment": "org name where the form lives.  Used in script output and for easy reference."
+        },
+        "value": "IT"
+    },
+    "friendly_name": {
+        "_meta": {
+            "comment": "friendly form name.  Used in script output and for easy reference."
+        },
+        "value": "form"
+    },
+    "dl_status": {
+        "_meta": {
+            "comment": "Comma separated list of integers (see readme).  Must be in double quotes"
+        },
+        "value": []
+    },
+    "update_status": {
+        "_meta": {
+            "comment": "Single integer to specify which status forms should be upaded to after download."
+        },
+        "value": ""
+    }
+}
