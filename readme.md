@@ -24,7 +24,7 @@ This script iterates through config files to download NextGen Dynamic Forms form
 1. Create the xslt and json conf file for the dfe.ps1 script and DFE program
     - Ensure that you have specified the xslt and dl_folder parameter according to where the xslt file exists and where test documents should be downloaded
 2. On a computer with DFE installed, run the dfe.ps1 script with the -Test switch
-3. Specify the DFE executable location with the ```-dfe_exe``` switch
+3. Specify the DFE executable location with the ```-exe``` switch
 4. Specify the location of the configuration file with the ```-config``` switch
 5. Continue with running the script
 
@@ -43,9 +43,10 @@ This script wraps the dfe executable and adds functionality for scheduling, logg
     -If there are form attachments [uploaded documents], a folder gets created by DFE for those files, but the form image gets put in the parent folder.  The script moves the image into the corresponding folder
 - Moves the downloaded and cleaned form submission data to the configured "destination" folder
 #### Notes
+- The DFE executable path is hard coded in the script with the variable ```$dfe_exe```.  Change this to the path of your DFE executable or configure the scheduled task to use the ```-dfe_exe``` switch and pass the DFE executable path in double quotes.
 - The Next Gen DFE program generates a csv of the form submission data.  These files are moved into a dfe_csv folder in the destination
 - The dfe.ps1 script creates a log file of each DFE download it does and stores that in a dfe_log folder in the destination
-- The dfe.ps1 also creates a global log file in the same directory as the script.  This file does not include information regarding the actual DFE download process.  I believe this is a limitation of the powershell start-transcript cmdlet
+- The dfe.ps1 also creates a global log file in the same directory as the script.  This file does not include information regarding the actual DFE download process.
 
 
 ### default_conf.json
