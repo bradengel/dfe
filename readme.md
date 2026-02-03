@@ -22,8 +22,8 @@ This script iterates through config files to download NextGen Dynamic Forms form
 ## Testing Configuration Files
 *If you wish to test DFE on a computer other than the DFE server, clone the repository to the computer that you want to test from.*
 1. Create the xslt and json conf file for the dfe.ps1 script and DFE program
-    - Ensure that you have specified the xslt and dl_folder parameter according to where the xslt file exists and where test documents should be downloaded
-2. On a computer with DFE installed, run the dfe.ps1 script with the -Test switch
+    - Ensure that you have specified the ```xslt``` and ```destination``` parameters according to where the xslt file exists and where test documents should be downloaded
+2. On a computer with DFE installed, run the dfe.ps1 script with the ```test``` switch
 3. Specify the DFE executable location with the ```-exe``` switch
 4. Specify the location of the configuration file with the ```-config``` switch
 5. Continue with running the script
@@ -39,7 +39,7 @@ This script wraps the dfe executable and adds functionality for scheduling, logg
 - Iterates through the configuration files present in the ./conf folder
 - Creates a DFE command based on the content of the configuration file
 - Executes the DFE command to download the form submissions specified by the configuration file
-- Cleans up the downloaded files 
+- Cleans up the downloaded files
     -If there are form attachments [uploaded documents], a folder gets created by DFE for those files, but the form image gets put in the parent folder.  The script moves the image into the corresponding folder
 - Moves the downloaded and cleaned form submission data to the configured "destination" folder
 #### Notes
@@ -56,7 +56,7 @@ This script wraps the dfe executable and adds functionality for scheduling, logg
     2. Fill in the required parameters and whichever optional parameters you wish
     3. Rename the file to end in *.conf. (It currently has the .json file extension so that text editors that care about file extensions will format the file with json coloring, making editing easier).
     4. Move the file (along with it's xslt) to the conf directory
-    5. Use git to update the production repository 
+    5. Use git to update the production repository
 
 ## Configurable Parameters
 The parameters correspond to the DFE command switches deemed valuable enough to include as options for those wishing to use a centralized DFE process.
