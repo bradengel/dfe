@@ -30,7 +30,7 @@ This script iterates through config files to download NextGen Dynamic Forms form
 
 ### Notes on Testing dfe.ps1
 - Testing inserts the ```/bypassdataupdate``` ```/bypassimageupdate``` which enables dfe to download the same forms mulitple times
-- If the configuration file specifies ```update_status```, forms will be moved to the specified status.  For continued testing, manually move the form submissions back to the desired beginning status before each test run
+- If the configuration file specifies values for ```update_status```, forms will be moved to the specified status.  For continued testing, manually move the form submissions back to the desired beginning status before each test run
 
 ## Components
 
